@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIN and LLPIN checker</title>
+  <meta name="description" content="Paste a list of CINs and LLPINs and see what each one means: validity, listing, state, year and company type.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="intro">
+    <h1>CIN and LLPIN checker</h1>
+    <p>Paste company and LLP numbers, one per line, to read what each one says. Nothing you paste leaves your browser.</p>
+  </header>
+
+  <main>
+    <section class="input-panel" aria-labelledby="input-label">
+      <label id="input-label" for="input">Your numbers</label>
+      <textarea id="input" rows="10" spellcheck="false" autocapitalize="characters" autocomplete="off"
+        placeholder="L17110MH1973PLC019786&#10;AAA-1234"></textarea>
+      <div class="input-actions">
+        <button type="button" id="example">Try an example</button>
+        <button type="button" id="clear" disabled>Clear</button>
+        <span id="line-count" class="muted"></span>
+      </div>
+      <p class="muted small">This checks how a number is built. It cannot confirm that the company exists or is active.</p>
+    </section>
+
+    <section class="results-panel" aria-label="Results">
+      <div id="empty" class="empty">
+        <h2>How a CIN reads</h2>
+        <div id="specimen"></div>
+        <p class="muted">Results appear here as you type or paste. LLPINs such as AAA-1234 work too.</p>
+      </div>
+
+      <div id="output" hidden>
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter results">
+            <button type="button" data-filter="all" aria-pressed="true">All <b></b></button>
+            <button type="button" data-filter="valid" aria-pressed="false">Valid <b></b></button>
+            <button type="button" data-filter="invalid" aria-pressed="false">Problems <b></b></button>
+          </div>
+          <button type="button" id="download">Download CSV</button>
+        </div>
+        <p id="status" class="sr-only" aria-live="polite"></p>
+        <ol id="list"></ol>
+        <p id="none" class="muted" hidden></p>
+        <button type="button" id="more" hidden></button>
+      </div>
+    </section>
+  </main>
+
+  <script src="cin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
